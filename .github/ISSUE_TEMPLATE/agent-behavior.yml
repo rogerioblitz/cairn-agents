@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Dr. Rogério Blitz
+# SPDX-License-Identifier: Apache-2.0
+name: Agent behavior
+description: An agent was selected wrongly, skipped a step, or overstepped a boundary
+labels: [behavior]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Agent or skill
+      placeholder: structured-audit
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt
+      description: What you asked Claude Code. Remove confidential details.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: CAIRN 0.2.0, Claude Code x.y.z, model id
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation method
+      options: [Plugin, Copy (user scope), Copy (project scope)]
+    validations:
+      required: true

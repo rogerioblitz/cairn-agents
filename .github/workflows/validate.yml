@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Dr. Rogério Blitz
+# SPDX-License-Identifier: Apache-2.0
+#
+# Actions are pinned to full commit SHAs; Dependabot proposes updates.
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Validate catalog
+        run: python3 scripts/validate.py
+
+      - name: ShellCheck install.sh
+        run: shellcheck install.sh
+
+      - name: Installer smoke test
+        run: |
+          ./install.sh --project "$RUNNER_TEMP/proj"
+          test -f "$RUNNER_TEMP/proj/.claude/agents/structured-audit.md"
+          test -f "$RUNNER_TEMP/proj/.claude/skills/board/SKILL.md"
+          # second run must be idempotent: nothing new to install
+          ! ./install.sh --project "$RUNNER_TEMP/proj" | grep -q '^install'
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

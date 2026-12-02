@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Dr. Rogério Blitz
+# SPDX-License-Identifier: Apache-2.0
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "CAIRN: Composable Agents for Integrity, Reproducibility & Norms"
+abstract: >-
+  A curated, validated catalog of Claude Code subagents and skills for
+  container hardening, dependency locking, supply-chain gates, code
+  documentation, documentation governance, structured evidence-grounded
+  audits, risk-register extension and multi-perspective decision review.
+authors:
+  - family-names: "Blitz"
+    given-names: "Rogério"
+version: "0.2.0"
+date-released: "2026-11-20"
+license: Apache-2.0
+repository-code: "https://github.com/rogerioblitz/cairn-agents"
+keywords:
+  - claude-code
+  - ai-agents
+  - software-engineering
+  - reproducibility
+  - supply-chain-security
+  - documentation
+  - decision-support

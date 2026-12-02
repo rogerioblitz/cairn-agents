@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Dr. Rogério Blitz
+# SPDX-License-Identifier: Apache-2.0
+name: New agent proposal
+description: Propose a workflow to distill into a new agent
+labels: [proposal]
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow
+      description: What the agent does, and on what kind of project it was carried out successfully by hand.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Boundaries
+      description: What it is not for, and which existing agents it borders.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: How the agent proves its result (command, build, test, structural check).
+    validations:
+      required: true

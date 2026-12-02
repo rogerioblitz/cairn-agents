@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Dr. Rogério Blitz
+# SPDX-License-Identifier: Apache-2.0
+
+.DS_Store
+*.swp
+.idea/
+.vscode/
+__pycache__/
+*.pyc

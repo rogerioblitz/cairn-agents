@@ -1,0 +1,14 @@
+{
+  "name": "cairn-agents",
+  "owner": {
+    "name": "Dr. Rogério Blitz"
+  },
+  "plugins": [
+    {
+      "name": "cairn",
+      "source": "./",
+      "description": "CAIRN — Composable Agents for Integrity, Reproducibility & Norms: a validated catalog of Claude Code subagents for container hardening, dependency locking, supply-chain gates, documentation governance, evidence-grounded audits and a multi-perspective advisory board.",
+      "version": "0.2.0"
+    }
+  ]
+}
